@@ -1,11 +1,7 @@
 #!/bin/bash
 
-#define vm parameters and have virt-install handle the disk image instead of using qemu-img
-
-#Fallback to ubuntu 24.04 or generic if exact release isnt in libosinfo yet
-OS_VARIANT="ubuntu24.04"
-
-ISO_PATH="/var/lib/libvirt/images/ubuntu-26.10-live-server-amd64.iso"
+OS_VARIANT="rhel9.8"
+ISO_PATH="/var/lib/libvirt/images/isos/rhel-9.8-x86_64-dvd.iso"
 
 image_provisioner(){
 virt-install \
@@ -15,9 +11,9 @@ virt-install \
 	--vcpus 2 \
 	--disk size=10,format=qcow2 \
 	--os-variant "$OS_VARIANT" \
-	--location "$ISO_PATH,kernel=casper/vmlinuz,initrd=casper/initrd" \
+	--location "$ISO_PATH" \
 	--graphics none \
-	--extra-args "console=ttyS0,115200n8 DEBCONF_FRONTEND=text --- console=ttyS0,115200n8"
+	--extra-args "inst.text console=ttyS0,115200n8"
 }
 
 image_provisioner
